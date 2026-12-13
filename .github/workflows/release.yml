@@ -1,0 +1,49 @@
+name: Verify or publish Android release
+
+on:
+  workflow_dispatch:
+    inputs:
+      approval:
+        description: Approval JSON from the local draft command
+        required: true
+        type: string
+      publish:
+        description: Publish the verified draft as the latest stable APK
+        type: boolean
+        default: false
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: stable-android
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  release:
+    needs: ci
+    if: >-
+      github.repository == 'shiliaiwei/wei' &&
+      github.ref == 'refs/heads/main' &&
+      !github.event.repository.fork &&
+      github.event.repository.visibility == 'public'
+    environment: android-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify and optionally publish the reviewed draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVAL: ${{ inputs.approval }}
+          PUBLISH: ${{ inputs.publish }}
+        run: python3 -I scripts/channel.py workflow

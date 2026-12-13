@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Repository checks and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check public file policy
+        run: python3 -I scripts/check_repository.py
+      - name: Compile Python sources
+        run: python3 -m compileall -q src scripts tests
+      - name: Run offline tests
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Show CLI help
+        run: python3 -I src/main.py --help
