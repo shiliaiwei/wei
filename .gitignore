@@ -1,35 +1,74 @@
-# Gradle files
+# Android Studio, Gradle and generated Android output
 .gradle/
+.idea/
+*.iml
 build/
-.kotlin/
-
-# Local configuration file (sdk path, etc)
-local.properties
-
-# Log/OS Files
-*.log
-
-# Android Studio generated files and folders
 captures/
 .externalNativeBuild/
 .cxx/
-*.aab
-*.apk
+.kotlin/
+.navigation/
+*.class
+*.hprof
+*.log
 output-metadata.json
+lint/intermediates/
+lint/generated/
+lint/outputs/
+lint/tmp/
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
-
-# Keystore files
+# BEGIN Wei local files
+# Only the directory placeholder belongs in Git.
+/tools/*
+!/tools/.gitkeep
+!/assets/
+!/assets/.gitkeep
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.apk
+*.aab
+*.apks
+*.ap_
+*.xapk
+*.dex
+*.smali
+*.idsig
 *.jks
 *.keystore
-
-# Google Services (e.g. APIs or Firebase)
+*.p12
+*.pfx
+*.pem
+*.key
+*.pk8
+*.der
+*.kdbx
+*.zip
+*.exe
+*.dll
+*.so
+*.aar
+local.properties
+key.properties
+keystore.properties
+signing.properties
 google-services.json
-
-# Android Profiling
-*.hprof
+.env
+.env.*
+!.env.example
+private/
+signing/
+keystores/
+prepared/
+out/
+work/
+extracted/
+dist/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.DS_Store
+Thumbs.db
+# END Wei local files
