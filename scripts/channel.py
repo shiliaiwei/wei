@@ -182,12 +182,18 @@ def require_unused_tag(repo, item):
 
 def android_checks(record, signer_output, badging):
     item = record["update"]
-    signers = re.findall(
-        r"^Signer (?:#\d+|\(minSdkVersion=\d+, maxSdkVersion=\d+\)) certificate SHA-256 digest: ([a-f0-9]{64})\s*$",
-        signer_output, re.M)
+    signers = [
+        match.group(1).lower()
+        for match in re.finditer(
+            r"^\s*Signer\b[^\r\n]*? certificate SHA-256 digest:\s*([0-9a-fA-F]{64})\s*$",
+            signer_output, re.M)
+    ]
     if signers != [CERT]:
-        preview = "; ".join(line.strip() for line in signer_output.splitlines() if line.strip())[:400]
-        raise ValueError(f"Unexpected APK signing certificate ({preview or 'empty apksigner output'})")
+        lines = [line.strip() for line in signer_output.splitlines()
+                 if "Signer" in line or "signer" in line or "digest" in line]
+        preview = "; ".join(lines)[:1000] if lines else "; ".join(
+            line.strip() for line in signer_output.splitlines() if line.strip())[:1000]
+        raise ValueError(f"Unexpected APK signing certificate (matched {len(signers)}: {preview or 'empty'})")
     manifest = re.search(r"^package: name='([^']*)' versionCode='(\d+)' versionName='([^']*)'", badging, re.M)
     require(manifest and manifest.groups() == (APP, str(item["versionCode"]), item["versionName"]),
             "APK package or version mismatch")
