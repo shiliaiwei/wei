@@ -185,7 +185,7 @@ def android_checks(record, signer_output, badging):
     signers = [
         match.group(1).lower()
         for match in re.finditer(
-            r"^\s*Signer\b[^\r\n]*? certificate SHA-256 digest:\s*([0-9a-fA-F]{64})\s*$",
+            r"^(?:V[1-4](?:\.\d+)? )?Signer(?::| #\d+| \(minSdkVersion=\d+, maxSdkVersion=\d+\)) certificate SHA-256 digest: ([0-9a-f]{64})\s*$",
             signer_output, re.M)
     ]
     if signers != [CERT]:

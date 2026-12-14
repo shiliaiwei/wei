@@ -123,12 +123,15 @@ class ReleaseTests(unittest.TestCase):
 
     def test_signer_package_and_debug_checks(self):
         signer = "Signer #1 certificate SHA-256 digest: " + c.CERT + "\n"
+        v2_signer = "V2 Signer: certificate SHA-256 digest: " + c.CERT + "\n"
         ranged = "Signer (minSdkVersion=24, maxSdkVersion=2147483647) certificate SHA-256 digest: " + c.CERT + "\n"
         package = f"package: name='{c.APP}' versionCode='21' versionName='3.5'\n"
         package += "sdkVersion:'24'\ntargetSdkVersion:'36'\nnative-code: 'x86_64' 'arm64-v8a'\n"
         c.android_checks(RECORD, signer, package)
+        c.android_checks(RECORD, v2_signer, package)
         c.android_checks(RECORD, ranged, package)
-        for sig, info in (("", package), (signer * 2, package), (signer.replace(c.CERT, "0"*64), package),
+        for sig, info in (("", package), (signer * 2, package), (v2_signer * 2, package),
+                          (signer.replace(c.CERT, "0"*64), package),
                           (signer, package.replace(c.APP, "other.app")), (signer, package.replace("21", "20")),
                           (signer, package.replace("24", "25")), (signer, package.replace("36", "35")),
                           (signer, package.replace("x86_64", "x86")), (signer, package + "application-debuggable")):
