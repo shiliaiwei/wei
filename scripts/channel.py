@@ -182,8 +182,12 @@ def require_unused_tag(repo, item):
 
 def android_checks(record, signer_output, badging):
     item = record["update"]
-    signers = re.findall(r"^Signer #\d+ certificate SHA-256 digest: ([a-f0-9]{64})\s*$", signer_output, re.M)
-    require(signers == [CERT], "Unexpected APK signing certificate")
+    signers = re.findall(
+        r"^Signer (?:#\d+|\(minSdkVersion=\d+, maxSdkVersion=\d+\)) certificate SHA-256 digest: ([a-f0-9]{64})\s*$",
+        signer_output, re.M)
+    if signers != [CERT]:
+        preview = "; ".join(line.strip() for line in signer_output.splitlines() if line.strip())[:400]
+        raise ValueError(f"Unexpected APK signing certificate ({preview or 'empty apksigner output'})")
     manifest = re.search(r"^package: name='([^']*)' versionCode='(\d+)' versionName='([^']*)'", badging, re.M)
     require(manifest and manifest.groups() == (APP, str(item["versionCode"]), item["versionName"]),
             "APK package or version mismatch")
@@ -213,7 +217,7 @@ def verify_download(repo, asset_id, record):
         def run(tool, *args):
             return subprocess.check_output([root / tool, *args, apk], timeout=90, encoding="utf-8",
                                            errors="replace", env={"PATH": os.environ["PATH"], "LANG": "C.UTF-8"})
-        android_checks(record, run("apksigner", "verify", "--print-certs"), run("aapt", "dump", "badging"))
+        android_checks(record, run("apksigner", "verify", "--verbose", "--print-certs"), run("aapt", "dump", "badging"))
         run("zipalign", "-c", "-P", "16", "4")
 
 
