@@ -21,6 +21,10 @@ jobs:
           persist-credentials: false
       - name: Check public file policy
         run: python3 -I scripts/check_repository.py
+      - name: Validate the public changelog
+        run: python3 -I .agents/skills/public-changelog/scripts/validate_changelog.py CHANGELOG.txt
+      - name: Validate the release record and preview the GitHub notes
+        run: python3 -I scripts/channel.py preview >> "$GITHUB_STEP_SUMMARY"
       - name: Compile Python sources
         run: python3 -m compileall -q src scripts tests
       - name: Run offline tests

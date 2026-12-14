@@ -1,0 +1,29 @@
+{
+  "update": {
+    "apk": "SHILIAIWEI.apk",
+    "applicationId": "com.shiliaiwei.downloader",
+    "sha256": "3b5fb3287aa7d4082ced97ae0bccdc0d35b4e6e8ae2ccf995bded544c5a9a06b",
+    "signerSha256": "c0b2b5ec46b37bb55077287c80bd292c958ea6493671c3324f1facd377521c2b",
+    "size": 46944039,
+    "versionCode": 22,
+    "versionName": "3.6"
+  },
+  "minSdk": 24,
+  "targetSdk": 36,
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "changes": [
+    "Home puts YouTube first and opens with a shorter animation.",
+    "The feed skips the last 512 recommendations on this device.",
+    "Royal blue accents across the app. Only the active tab hides its label."
+  ],
+  "knownIssues": [
+    "If no new videos appear, try another topic or refresh later.",
+    "Some videos that need JavaScript may fail to download.",
+    "Some messages still appear in English when Khmer is selected."
+  ]
+}

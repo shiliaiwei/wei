@@ -1,0 +1,4 @@
+interface:
+  display_name: "Public Changelog"
+  short_description: "Draft verified release notes and plain-text changelogs"
+  default_prompt: "Use $public-changelog to review the latest Git changes and prepare CHANGELOG.txt and concise GitHub release notes."
