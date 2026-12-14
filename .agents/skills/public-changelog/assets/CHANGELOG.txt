@@ -1,0 +1,84 @@
+CHANGELOG
+Latest updates, features, improvements, and fixes.
+
+================================================================================
+
+  2.20.0                                                           MINOR RELEASE
+  Released: 2026-12-14
+  Status:   Stable
+
+--------------------------------------------------------------------------------
+
+  Minor changes
+
+    1ba25ad  Authentication
+             Improved session handling and authentication reliability.
+
+    449382b  User Profile
+             Introduced profile caching to improve response times and
+             reduce unnecessary network requests.
+
+    72ac891  Dashboard
+             Added new dashboard functionality and improved navigation.
+
+
+  Patch changes
+
+    e16510a  Performance
+             Optimized API response handling and resource utilization.
+
+    96b2cb6  User Interface
+             Improved rendering consistency across supported devices.
+
+    8ab1202  Reliability
+             Resolved intermittent session synchronization issues.
+
+
+  Security
+
+    993d394  Access Control
+             Strengthened authorization checks and session protection.
+
+
+  Compatibility
+
+    Backward compatible with version 2.x.
+    No migration required.
+
+
+================================================================================
+
+  2.19.1                                                           PATCH RELEASE
+  Released: 2026-12-08
+  Status:   Stable
+
+--------------------------------------------------------------------------------
+
+  Patch changes
+
+    82ac109  Authentication
+             Resolved intermittent sign-in failures.
+
+    91bc203  API
+             Improved error handling and response consistency.
+
+
+================================================================================
+
+  2.19.0                                                           MINOR RELEASE
+  Released: 2026-12-01
+  Status:   Stable
+
+--------------------------------------------------------------------------------
+
+  Minor changes
+
+    63ad192  Dashboard
+             Introduced enhanced dashboard functionality.
+
+
+================================================================================
+
+  END OF CHANGELOG
+
+================================================================================

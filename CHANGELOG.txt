@@ -1,0 +1,38 @@
+CHANGELOG
+Latest updates, features, improvements, and fixes.
+
+================================================================================
+
+  3.6                                                              MINOR RELEASE
+  Released: Pending
+  Status:   Draft
+
+--------------------------------------------------------------------------------
+
+  Minor changes
+
+    YouTube
+      Home puts YouTube first. Opening or refreshing the feed rotates
+      topics and skips the last 512 recommendations on this device.
+
+    Navigation
+      The app uses royal blue accents. The active tab shows only its icon.
+      Other tabs keep their labels.
+
+
+  Patch changes
+
+    Startup
+      The Home menu is smaller and the opening animation is shorter.
+
+
+  Compatibility
+
+    Android 7.0 or later. Build 22.
+
+
+================================================================================
+
+  END OF CHANGELOG
+
+================================================================================

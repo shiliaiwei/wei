@@ -15,7 +15,8 @@ EXCLUDED_SUFFIXES = (
     ".jar", ".zip", ".exe", ".dll", ".so", ".aar", ".pyc",
 )
 REQUIRED = {
-    "LICENSE", "README.md", "src/main.py", ".gitignore", "tools/.gitkeep", "assets/.gitkeep",
+    "LICENSE", "src/main.py", ".gitignore", "tools/.gitkeep", "assets/.gitkeep",
+    "docs/releases.md", "docs/download.md", "scripts/channel.py", "release.json",
     ".github/dependabot.yml", ".github/workflows/ci.yml", ".github/workflows/release.yml",
 }
 IGNORE_PROBES = [
